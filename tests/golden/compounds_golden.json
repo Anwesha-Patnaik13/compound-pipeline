@@ -1,0 +1,122 @@
+[
+  {
+    "cid": 1983,
+    "name": "acetaminophen",
+    "smiles": "CC(=O)Nc1ccc(O)cc1",
+    "formula": "C8H9NO2",
+    "pubchem_weight": 151.16,
+    "mol_weight": 151.16,
+    "logp": 1.35,
+    "hbd": 2,
+    "hba": 2,
+    "tpsa": 49.33
+  },
+  {
+    "cid": 2244,
+    "name": "aspirin",
+    "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+    "formula": "C9H8O4",
+    "pubchem_weight": 180.16,
+    "mol_weight": 180.16,
+    "logp": 1.31,
+    "hbd": 1,
+    "hba": 3,
+    "tpsa": 63.6
+  },
+  {
+    "cid": 2519,
+    "name": "caffeine",
+    "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+    "formula": "C8H10N4O2",
+    "pubchem_weight": 194.19,
+    "mol_weight": 194.19,
+    "logp": -1.03,
+    "hbd": 0,
+    "hba": 3,
+    "tpsa": 61.82
+  },
+  {
+    "cid": 3016,
+    "name": "diazepam",
+    "smiles": "CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc21",
+    "formula": "C16H13ClN2O",
+    "pubchem_weight": 284.74,
+    "mol_weight": 284.75,
+    "logp": 3.15,
+    "hbd": 0,
+    "hba": 2,
+    "tpsa": 32.67
+  },
+  {
+    "cid": 3672,
+    "name": "ibuprofen",
+    "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "formula": "C13H18O2",
+    "pubchem_weight": 206.28,
+    "mol_weight": 206.28,
+    "logp": 3.07,
+    "hbd": 1,
+    "hba": 1,
+    "tpsa": 37.3
+  },
+  {
+    "cid": 4091,
+    "name": "metformin",
+    "smiles": "CN(C)C(=N)N=C(N)N",
+    "formula": "C4H11N5",
+    "pubchem_weight": 129.16,
+    "mol_weight": 129.17,
+    "logp": -1.24,
+    "hbd": 3,
+    "hba": 1,
+    "tpsa": 91.49
+  },
+  {
+    "cid": 5291,
+    "name": "imatinib",
+    "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "formula": "C29H31N7O",
+    "pubchem_weight": 493.6,
+    "mol_weight": 493.62,
+    "logp": 4.59,
+    "hbd": 2,
+    "hba": 7,
+    "tpsa": 86.28
+  },
+  {
+    "cid": 5904,
+    "name": "penicillin G",
+    "smiles": "CC1(C)S[C@@H]2[C@H](NC(=O)Cc3ccccc3)C(=O)N2[C@H]1C(=O)O",
+    "formula": "C16H18N2O4S",
+    "pubchem_weight": 334.4,
+    "mol_weight": 334.4,
+    "logp": 0.86,
+    "hbd": 2,
+    "hba": 4,
+    "tpsa": 86.71
+  },
+  {
+    "cid": 60823,
+    "name": "atorvastatin",
+    "smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+    "formula": "C33H35FN2O5",
+    "pubchem_weight": 558.6,
+    "mol_weight": 558.65,
+    "logp": 6.31,
+    "hbd": 4,
+    "hba": 4,
+    "tpsa": 111.79
+  },
+  {
+    "cid": 89594,
+    "name": "nicotine",
+    "smiles": "CN1CCC[C@H]1c1cccnc1",
+    "formula": "C10H14N2",
+    "pubchem_weight": 162.23,
+    "mol_weight": 162.24,
+    "logp": 1.85,
+    "hbd": 0,
+    "hba": 2,
+    "tpsa": 16.13
+  }
+]
