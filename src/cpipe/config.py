@@ -6,6 +6,7 @@ DATA_DIR = ROOT / "data"
 CACHE_DIR = DATA_DIR / "cache"
 DB_PATH = DATA_DIR / "compounds.db"
 SEED_CSV = DATA_DIR / "seed_compounds.csv"
+BAD_CSV = DATA_DIR / "bad_compounds.csv"
 GOLDEN_DIR = ROOT / "tests" / "golden"
 
 PUBCHEM_BASE = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
