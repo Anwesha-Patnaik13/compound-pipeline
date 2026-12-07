@@ -63,6 +63,7 @@ def get_compound(cid):
     if cache_file.exists():
         return json.loads(cache_file.read_text())
 
-    compound = fetch_with_retry(cid)  # <-- changed from fetch_compound
+    time.sleep(0.5)  # be polite to PubChem: no more than 2 requests per second
+    compound = fetch_with_retry(cid)
     cache_file.write_text(json.dumps(compound))
     return compound
