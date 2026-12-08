@@ -5,22 +5,58 @@ on:
   pull_request:
 
 jobs:
-  ui-tests:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: pip install -r requirements-ui.txt
+
+      - name: Run UI tests
+        env:
+          HEADLESS: "1"
+        run: pytest ui_tests -v --html=reports/report-${{ matrix.python-version }}.html --self-contained-html
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-python-${{ matrix.python-version }}
+          path: reports/
+          if-no-files-found: ignore
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-python-${{ matrix.python-version }}
+          path: screenshots/
+          if-no-files-found: ignore
+
+  docker:
     runs-on: ubuntu-latest
     steps:
-      - name: Get the code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Build the Docker image
         run: docker build -t ui-tests .
 
       - name: Run the UI tests in Docker
-        run: docker run --rm -v ${{ github.workspace }}/screenshots:/app/screenshots ui-tests
+        run: docker run --rm -v ${{ github.workspace }}/reports:/app/reports ui-tests
 
-      - name: Save screenshots if tests failed
-        if: failure()
+      - name: Upload Docker HTML report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: failure-screenshots
-          path: screenshots/
+          name: report-docker
+          path: reports/
           if-no-files-found: ignore

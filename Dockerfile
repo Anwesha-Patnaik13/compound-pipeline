@@ -17,4 +17,4 @@ COPY pyproject.toml .
 
 ENV HEADLESS=1
 
-CMD ["python", "-m", "pytest", "ui_tests", "-v"]
+CMD ["python", "-m", "pytest", "ui_tests", "-v", "--html=reports/report.html", "--self-contained-html"]
