@@ -24,7 +24,7 @@ jobs:
       - name: Run UI tests
         env:
           HEADLESS: "1"
-        run: pytest ui_tests -v --html=reports/report-${{ matrix.python-version }}.html --self-contained-html
+        run: python -m pytest ui_tests -v --html=reports/report-${{ matrix.python-version }}.html --self-contained-html
 
       - name: Upload HTML report
         if: always()
