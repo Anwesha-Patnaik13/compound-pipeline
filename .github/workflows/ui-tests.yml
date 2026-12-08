@@ -1,0 +1,26 @@
+name: UI tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build the Docker image
+        run: docker build -t ui-tests .
+
+      - name: Run the UI tests in Docker
+        run: docker run --rm -v ${{ github.workspace }}/screenshots:/app/screenshots ui-tests
+
+      - name: Save screenshots if tests failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: screenshots/
+          if-no-files-found: ignore

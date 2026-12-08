@@ -67,3 +67,36 @@ src/cpipe/    fetch.py, chem.py, load.py, validate.py, golden.py, schema.sql, va
 tests/        unit, database, validation and golden-file tests
 data/         seed_compounds.csv, bad_compounds.csv
 ```
+
+## Day 2: Selenium UI tests
+
+Browser tests for [saucedemo.com](https://www.saucedemo.com) using Selenium and pytest.
+
+**What it shows**
+
+| Technique | Where |
+|---|---|
+| Page Object Model (one class per page) | `ui_tests/pages/` |
+| Pytest fixture for browser setup and cleanup | `ui_tests/conftest.py` |
+| Explicit waits instead of fixed sleeps | `ui_tests/pages/` |
+| Screenshot saved automatically on failure | `ui_tests/conftest.py` |
+| Headless mode for Docker and CI | `HEADLESS=1` |
+| Docker image with Chrome and the tests | `Dockerfile` |
+| GitHub Actions runs the tests on every push | `.github/workflows/ui-tests.yml` |
+
+**Run locally**
+
+    pip install -r requirements-ui.txt
+    pytest ui_tests -v
+
+**Run headless (no browser window)**
+
+    $env:HEADLESS = "1"      # PowerShell
+    pytest ui_tests -v
+
+**Run in Docker**
+
+    docker build -t ui-tests .
+    docker run --rm ui-tests
+
+Failure screenshots are saved to `screenshots/`. In GitHub Actions they are uploaded as a downloadable artifact.
