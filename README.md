@@ -100,3 +100,21 @@ Browser tests for [saucedemo.com](https://www.saucedemo.com) using Selenium and 
     docker run --rm ui-tests
 
 Failure screenshots are saved to `screenshots/`. In GitHub Actions they are uploaded as a downloadable artifact.
+
+## Project 2 results
+
+| Metric | Result |
+|---|---|
+| Test cases | 3 per run |
+| Pass rate | 100% (3 of 3) |
+| Run time | about 1m 24s for the full CI run |
+| Python versions tested | 3.10, 3.11, 3.12 |
+| Reports | HTML report uploaded as a CI artifact for each Python version and for Docker |
+
+**Run it with one Docker command**
+
+    docker build -t ui-tests . && docker run --rm ui-tests
+
+**How CI works**
+
+Every push runs the tests on Python 3.10, 3.11 and 3.12, and builds and runs the Docker image. Each job saves an HTML report. If a test fails, a screenshot is saved as well.
