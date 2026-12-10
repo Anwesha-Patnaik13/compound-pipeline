@@ -18,6 +18,7 @@ parser.add_argument("--pdb", default="data/1ubq.pdb")
 parser.add_argument("--ligands", default="data/ligands.csv")
 parser.add_argument("--docking", default="data/docking")
 args = parser.parse_args()
+Path("reports").mkdir(exist_ok=True)
 
 pdb_path = Path(args.pdb)
 name = pdb_path.stem
