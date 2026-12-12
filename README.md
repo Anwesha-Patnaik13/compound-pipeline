@@ -118,3 +118,25 @@ Failure screenshots are saved to `screenshots/`. In GitHub Actions they are uplo
 **How CI works**
 
 Every push runs the tests on Python 3.10, 3.11 and 3.12, and builds and runs the Docker image. Each job saves an HTML report. If a test fails, a screenshot is saved as well.
+
+## Five projects in five days
+
+Each project is in its own folder, with its own requirements, tests, Dockerfile where needed, and GitHub Actions workflow. Each was tagged after CI turned green.
+
+| # | Project | Folder | Tag |
+|---|---|---|---|
+| 1 | Compound data pipeline (PubChem, RDKit, SQLite, SQL validation, golden-file tests) | `src/cpipe`, `tests`, `data` | `day-1` |
+| 2 | Selenium UI test framework | `ui_tests` | `project-2-final` |
+| 3 | Protein structure QA pipeline | `project-3-qa-pipeline` | `project-3-final` |
+| 4 | Qt GUI test automation | `project-4-gui-testing` | `project-4-final` |
+| 5 | Simulation validation suite (force fields, MD, QM/MM) | `project-5-simulation-validation` | `project-5-final` |
+
+### Project 5 at a glance
+
+- Systems validated: 3 (water geometry optimization, NVE MD run, QM/MM water pair)
+- Checks run: 12, with 0 failures in the real checks
+- Deliberate failures caught: 3 of 3
+- Tolerances: 1e-4 eV energy, 0.001 A bond, 0.1 deg angle, 0.005 eV MD energy drift, 100 K average temperature, 0.02 eV QM/MM
+- Limits: the QM model is a stand-in (Morse bonds), and the QM/MM pair is uncoupled. See the project README.
+
+See each project folder's README for its own results.
